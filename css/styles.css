@@ -1717,3 +1717,174 @@ html[dir="rtl"] .mobile-nav-item {
     height: 50vh;
     /* Default height */
 }
+
+/* Video Showcase Section (Lagoon Park) */
+.video-showcase-section {
+    padding: 90px 0;
+    background: linear-gradient(180deg, #050510 0%, #080818 50%, #050510 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.video-showcase-section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 700px;
+    height: 700px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(197, 160, 89, 0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.showcase-wrapper {
+    max-width: 1020px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.showcase-video-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(197, 160, 89, 0.28);
+    background: #050510;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+}
+
+.showcase-video {
+    width: 100%;
+    display: block;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: #050510;
+    cursor: auto !important;
+}
+
+.showcase-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 44px;
+    background: linear-gradient(
+        180deg,
+        rgba(5, 5, 16, 0.08) 0%,
+        rgba(5, 5, 16, 0.35) 45%,
+        rgba(5, 5, 16, 0.92) 100%
+    );
+    transition: opacity 0.45s var(--ease-out);
+    cursor: pointer !important;
+}
+
+.showcase-video-card.is-playing .showcase-overlay {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.showcase-overlay-bar {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 24px 28px;
+    border-radius: 12px;
+    background: rgba(5, 5, 16, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.showcase-eyebrow {
+    display: block;
+    font-size: 0.85rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+html[dir="rtl"] .showcase-eyebrow {
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.showcase-overlay-title {
+    font-size: 2.6rem;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.showcase-overlay-subtitle {
+    color: rgba(230, 241, 255, 0.82);
+    font-size: 1.02rem;
+    max-width: 620px;
+    line-height: 1.6;
+}
+
+.showcase-play-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1px solid rgba(197, 160, 89, 0.65);
+    background: rgba(197, 160, 89, 0.16);
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    cursor: pointer !important;
+    transition: transform 0.3s var(--ease-out), background 0.3s ease, border-color 0.3s ease;
+}
+
+.showcase-overlay:hover .showcase-play-btn {
+    transform: scale(1.08);
+    background: rgba(197, 160, 89, 0.3);
+    border-color: var(--accent-gold);
+}
+
+.showcase-caption {
+    max-width: 740px;
+    margin: 28px auto 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    line-height: 1.85;
+}
+
+@media (max-width: 768px) {
+    .video-showcase-section {
+        padding: 60px 0;
+    }
+
+    .showcase-overlay {
+        padding: 16px;
+    }
+
+    .showcase-overlay-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .showcase-overlay-title {
+        font-size: 1.65rem;
+    }
+
+    .showcase-overlay-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .showcase-play-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1rem;
+    }
+}

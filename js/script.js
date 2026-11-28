@@ -166,4 +166,18 @@ document.addEventListener('DOMContentLoaded', () => {
             closeProjectModal();
         }
     };
+
+    // Lagoon Park Video Showcase Overlay
+    const lagoonCard = document.getElementById('lagoonVideoCard');
+    const lagoonVideo = document.getElementById('lagoonVideo');
+    const lagoonOverlay = document.getElementById('lagoonOverlay');
+    if (lagoonCard && lagoonVideo && lagoonOverlay) {
+        lagoonOverlay.addEventListener('click', () => {
+            lagoonCard.classList.add('is-playing');
+            lagoonVideo.play();
+        });
+        lagoonVideo.addEventListener('play', () => {
+            lagoonCard.classList.add('is-playing');
+        });
+    }
 });
